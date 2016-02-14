@@ -10,7 +10,8 @@ The following tables lists the system components and its specifications.
 
 | Component | Device | Description |
 | --- | --- | --- |
-Stereo camera | Leap Motion | Originally intended for computer interface based on hand gestures tracking, its SDK also provides stereo frames. It uses infrared (IR) cameras and IR LED emitter as to not depend on the environment illumination. It outputs 
+Stereo camera | Leap Motion | Originally intended for computer interface based on hand gestures tracking, its SDK also provides stereo frames. It uses infrared (IR) cameras and IR LED emitter as to not depend on the environment illumination. It outputs two 640x240 image frames at 60 fps.
+Inertial Measurement Unit | 9DOF Razor IMU | 
 
 # Method
 Vision system outputs the ground normal vector in the camera coordinate frame. Then the IMU is used to convert it back to the inertial frame. That is possible if the coordinate transformation from the camera to the IMU is known.
