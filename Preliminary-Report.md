@@ -1,8 +1,16 @@
 # Introduction
 The robotic foot prosthesis is currently able to change its mechanical impedance and ankle angle trajectory. In order to command the robotic device, two field of studies is currently being explored on HIRoLab:
   1. Active control of the impedance based on muscular activities (EMG measurements);
-  2. Indirect control based on knowledge of the surroundings (;In parallel, the human impedance during walking maneuvers is being estimated, in order to give a 
+  2. Indirect control based on knowledge of the environment ground surroundings using visual information;
+
+This report describes the method and preliminary results of the visual system for the indirect control approach. Specifically, the vision system currently aims to estimate the ground inclination using stereo vision and inertial measurements. Therefore, this system will be referred as ground estimator.
+
 # System Components
+The following tables lists the system components and its specifications.
+
+| Component | Device | Description |
+| --- | --- | --- |
+Stereo camera | Leap Motion | Originally intended for computer interface based on hand gestures tracking, its SDK also provides stereo frames. It uses infrared (IR) cameras and IR LED emitter as to not depend on the environment illumination. It outputs 
 
 # Method
 Vision system outputs the ground normal vector in the camera coordinate frame. Then the IMU is used to convert it back to the inertial frame. That is possible if the coordinate transformation from the camera to the IMU is known.
