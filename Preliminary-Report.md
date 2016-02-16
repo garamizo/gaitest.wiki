@@ -26,10 +26,14 @@ The plane model coefficients are acquired from the stereo images through the fol
   - Plane model coefficients: The model is composed by a normal vector and vertical axis intersect.
   - Low-pass filter: The plane coefficients are filtered to remove spurious noise from the visual system.
 
-The ground incline is calculated first converting the ground vector to the person's heading frame, with Z pointing up and X forward, using the AHRS data. The cross product between the ground normal vector and the up vector defines an axis of rotation. The dot product between the same vectors result in the cosine of the angle displacement. The axis and angle rotation is converted into Y-X-Z Euler angle to recover the pitch (Y) and roll (X) inclinations of the ground. 
+The ground incline is calculated first converting the ground vector to the person's heading frame, with Z pointing up and X forward, using the AHRS data. The cross product between the ground normal vector and the up vector defines an axis of rotation. The dot product between the same vectors result in the cosine of the angle displacement. The axis and angle rotation is converted into Y-X-Z Euler angle to recover the pitch (Y) and roll (X) inclinations of the ground.
 
 # Experimental Procedure
-I placed my foot flat on the ground and inclined my instrumented shin back and forth, left and right, thus applying DP and IE angle on my ankle. With that, I simulated a ground inclination as pitch and roll, respectively.
+Two tests were performed to verify the performance of the system: a planted foot test and a walking on a flat surface. 
+
+In the first experiment, the foot was fixed float on the ground and the instrumented shin was rocked slowly back and forth, left and right, thus applying DP and IE angle on the ankle. The objective of this test was to test the accuracy of the system in optimal conditions. The closer the roll and pitch angles are from a flat line, the more accurate is the measurement.
+
+The second test assess if the system can capture fast occurring motions. 
 
 The ground vector on the inertial frame is compared to a constant vector pointing up. And to disregard correlated error (originated from the IMU to camera transformation uncertainty, most likely), I used a rolling standard deviation of 10 samples, equivalent to 0.2 secs.
 
