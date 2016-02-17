@@ -67,13 +67,15 @@ Figure. Walking test time history
 
 ![](report/img/segmented.png)
 
-Figure. Mean and standard deviation of the estimated roll and pitch ground angles over the gait realizations
+Figure. Mean and standard deviation of the estimated roll and pitch ground angles vs gait phase
 
 That is an indicator of the following causes of error:
   1. AHRS requires calibration or can't keep up with the body rates;
   2. Vision system estimator has a correlated error to the angle of view of speed;
   
-Before the heel-strike, the standard deviation of the pitch angle is 3.5 deg, which might be considered sufficiently small for the robotic application. 
+Before the heel-strike (0.9 to 1 phase), the standard deviation of the pitch angle is 3.5 deg, which might be considered sufficiently small for the robotic application. 
+
+Also, the high variance on push-off phase (0.6 - 0.8) doesn't affect the system performance because at this point the ground inclination is already known.
 
 # Workplan
   - [x] Hardware interface and synchronization
