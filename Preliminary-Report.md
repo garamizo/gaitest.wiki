@@ -22,7 +22,7 @@ The following tables lists the system components and its specifications.
 | Component | Device | Description |
 | --- | --- | --- |
 Stereo camera | Leap Motion | Originally intended for computer interface based on hand gestures tracking, its SDK also provides stereo frames. It uses infrared (IR) cameras and IR LED emitter as to not depend on the environment illumination. It outputs two 640x240 image frames at 60 fps.
-Attitude and heading reference system | 9DOF Razor AHRS | Fuse measurements from tri-axial accelerometer, gyroscope and magnetometer to estimate the complete 3d body orientation.
+Attitude and heading reference system | 9DOF Razor AHRS | Fuse measurements from tri-axial accelerometer, gyroscope and magnetometer to estimate the complete 3d body orientation at 50 Hz.
 
 The AHRS is placed to the top of the stereo camera and both are attached to a shin guard for easy experimentation. The camera points directly downward and is located around 10 cm above the ankle, outside of the shin.
 
