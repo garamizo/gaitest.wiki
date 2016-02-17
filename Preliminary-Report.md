@@ -10,10 +10,10 @@ This report describes the method and preliminary results of the visual system fo
 ### Accuracy Analysis of Surface Normal Reconstruction in Stereo Vision
 Describes the fundamentals of plane estimation, accuracy analysis, and try to optimize stereo parameters.
 
-## Modeling Arbitrarily Oriented Slanted Planes for Efficient Stereo Vision based on Block Matching
+### Modeling Arbitrarily Oriented Slanted Planes for Efficient Stereo Vision based on Block Matching
 Apply image transformation before the disparity calculation to compensate the horizon effect. This improves accuracy and can be used in case we are interested in mapping the ground for several steps ahead.
 
-## Terrain Mapping for Off-road Autonomous Ground Vehicles Using Rational B-Spline Surfaces and Stereo Vision
+### Terrain Mapping for Off-road Autonomous Ground Vehicles Using Rational B-Spline Surfaces and Stereo Vision
 The ground is modelled as an interpolation of points, using least square solver.
 
 # System Components
