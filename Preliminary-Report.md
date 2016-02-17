@@ -5,6 +5,8 @@ The robotic foot prosthesis is able to change its mechanical impedance and ankle
 
 This report describes the method and preliminary results of the visual system for the indirect control approach. Specifically, the vision system aims to estimate the ground inclination using stereo vision and inertial measurements. Therefore, this system will be referred as ground estimator.
 
+## Related Work
+
 # System Components
 The following tables lists the system components and its specifications.
 
@@ -13,9 +15,13 @@ The following tables lists the system components and its specifications.
 Stereo camera | Leap Motion | Originally intended for computer interface based on hand gestures tracking, its SDK also provides stereo frames. It uses infrared (IR) cameras and IR LED emitter as to not depend on the environment illumination. It outputs two 640x240 image frames at 60 fps.
 Attitude and heading reference system | 9DOF Razor AHRS | Fuse measurements from tri-axial accelerometer, gyroscope and magnetometer to estimate the complete 3d body orientation.
 
+The AHRS is placed to the top of the stereo camera and both are attached to a shin guard for easy experimentation.
+
 # Method
 Stereo images -> Disparity/Depth image -> Point cloud -> Box cropped -> Downsampled -> Plane model coefficients -> LP filter
+
 AHRS attitude -> Yaw removal -> Camera to world rotation
+
 Two measurements are acquired in parallel: the ground normal vector from the vision system and the camera attitude from the AHRS. The normal vector is initially represented in the camera coordinate system and then converted to the inertial frame with the AHRS orientation information.
 The plane model coefficients are acquired from the stereo images through the following steps:
   - Stereo acquisition: a pair of 640x240 px intensity image frames acquired at 30 fps;
