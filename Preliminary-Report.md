@@ -28,6 +28,8 @@ The AHRS is placed to the top of the stereo camera and both are attached to a sh
 
 ![](report/img/mockup.png)
 
+Figure. Mockup of the ground estimator. Composed on the stereo camera and AHRS.
+
 # Method
 `Stereo images -> Disparity/Depth image -> Point cloud -> Box cropped -> Downsampled + surface normals -> Plane model coefficients -> LP filter`
 
@@ -55,11 +57,17 @@ In the first experiment, the foot was fixed float on the ground and the instrume
 
 ![](report/img/planted.png)
 
+Figure. Planted foot test results
+
 The second test assess if the system can capture fast occurring motions. A subject walked 16 gait cycles on a flat surface and normal speed. Even though the ground angles were off from the expected (close to zero), the errors were correlated to the AHRS angle. Following is the history of the ground estimation and the estimation mean and one standard deviation through gait steps.
 
 ![](report/img/history.png)
 
+Figure. Walking test time history
+
 ![](report/img/segmented.png)
+
+Figure. Mean and standard deviation of the estimated roll and pitch ground angles over the gait realizations
 
 That is an indicator of the following causes of error:
   1. AHRS requires calibration or can't keep up with the body rates;
