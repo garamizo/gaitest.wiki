@@ -31,12 +31,26 @@ The ground incline is calculated first converting the ground vector to the perso
 # Experimental Procedure
 Two tests were performed to verify the performance of the system: a planted foot test and a walking on a flat surface. 
 
-In the first experiment, the foot was fixed float on the ground and the instrumented shin was rocked slowly back and forth, left and right, thus applying DP and IE angle on the ankle. The objective of this test was to test the accuracy of the system in optimal conditions. The closer the roll and pitch angles are from a flat line, the more accurate is the measurement.
+In the first experiment, the foot was fixed float on the ground and the instrumented shin was rocked slowly back (-25 deg) and forth (30 deg), left (-20 deg) and right (20 deg), thus applying DP and IE angle on the ankle. The objective of this test was to test the accuracy of the system in optimal conditions. The closer the roll and pitch angles are from a flat line, the more accurate is the measurement. Except from situations where the ground is completed occluded (around 19 sec), all measurements were away from the mean by at most 3 deg, as shown in the Figure.
 
-The second test assess if the system can capture fast occurring motions. 
+![](report/img/planted.png)
 
-The ground vector on the inertial frame is compared to a constant vector pointing up. And to disregard correlated error (originated from the IMU to camera transformation uncertainty, most likely), I used a rolling standard deviation of 10 samples, equivalent to 0.2 secs.
+The second test assess if the system can capture fast occurring motions. A subject walked 16 gait cycles on a flat surface and normal speed. Even though the ground angles were off from the expected (close to zero), the errors were correlated to the AHRS angle. Following is the history of the ground estimation and the estimation mean and one standard deviation through gait steps.
 
-# Preliminary Results
+![](report/img/history.png)
 
-# Future Steps
+![](report/img/segmented.png)
+
+That is an indicator of the following causes of error:
+  1. AHRS requires calibration or can't keep up with the body rates;
+  2. Vision system estimator has a correlated error to the angle of view of speed;
+  
+Before the heel-strike, the standard deviation of the pitch angle is 3.5 deg, which might be considered sufficiently small for the robotic application. 
+
+# Workplan
+  - [x] Hardware interface and synchronization
+  - [x] Planted-foot experiment
+  - [x] Flat ground walking test
+  - [ ] Suddenly inclined ground walking test
+  - [ ] AHRS calibration
+
