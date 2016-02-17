@@ -42,7 +42,7 @@ The plane model coefficients are acquired from the stereo images through the fol
   - Downsampling: The point cloud surfaces are downsampled such that neighbor points are spaced by 3 cm.
   - Surface normals: Use the "K neirest neighbors" points to calculate the surface normal at each point. (Equivalent to function derivative or Jacobian in the point cloud perspective, to improve model fitting)
   - Plane model coefficients: The model is composed by a normal vector and vertical axis intersect using the RANSAC fitting;
-  - Low-pass filter: The plane coefficients are filtered to remove spurious noise from the visual system. A 3rd order 
+  - Low-pass filter: The plane coefficients are filtered to remove spurious noise from the visual system. Filtered with a 3rd order Butterworth filter with cuttoff frequency of 15 Hz.
 
 The ground incline is calculated first converting the ground vector to the person's heading frame, with Z pointing up and X forward, using the AHRS data. The cross product between the ground normal vector and the up vector defines an axis of rotation. The dot product between the same vectors result in the cosine of the angle displacement. The axis and angle rotation is converted into Y-X-Z Euler angle to recover the pitch (Y) and roll (X) inclinations of the ground.
 
