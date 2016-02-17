@@ -7,6 +7,17 @@ This report describes the method and preliminary results of the visual system fo
 
 ## Related Work
 
+### Accuracy Analysis of Surface Normal Reconstruction in Stereo Vision
+Describes the fundamentals of plane estimation, accuracy analysis, and try to optimize stereo parameters.
+
+## Modeling Arbitrarily Oriented Slanted Planes for Efficient Stereo Vision based on Block Matching
+Apply image transformation before the disparity calculation to compensate the horizon effect. This improves accuracy and can be used in case we are interested in mapping the ground for several steps ahead.
+
+## Terrain Mapping for Off-road Autonomous Ground Vehicles Using Rational B-Spline Surfaces and Stereo Vision
+The ground is modelled as an interpolation of points and they use least square solver.
+
+
+
 # System Components
 The following tables lists the system components and its specifications.
 
@@ -15,12 +26,14 @@ The following tables lists the system components and its specifications.
 Stereo camera | Leap Motion | Originally intended for computer interface based on hand gestures tracking, its SDK also provides stereo frames. It uses infrared (IR) cameras and IR LED emitter as to not depend on the environment illumination. It outputs two 640x240 image frames at 60 fps.
 Attitude and heading reference system | 9DOF Razor AHRS | Fuse measurements from tri-axial accelerometer, gyroscope and magnetometer to estimate the complete 3d body orientation.
 
-The AHRS is placed to the top of the stereo camera and both are attached to a shin guard for easy experimentation.
+The AHRS is placed to the top of the stereo camera and both are attached to a shin guard for easy experimentation. The camera points directly downward and is located around 10 cm above the ankle, outside of the shin.
+
+![](report/img/mockup.png)
 
 # Method
-Stereo images -> Disparity/Depth image -> Point cloud -> Box cropped -> Downsampled -> Plane model coefficients -> LP filter
+`Stereo images -> Disparity/Depth image -> Point cloud -> Box cropped -> Downsampled -> Plane model coefficients -> LP filter`
 
-AHRS attitude -> Yaw removal -> Camera to world rotation
+`AHRS attitude -> Yaw removal -> Camera to world rotation`
 
 Two measurements are acquired in parallel: the ground normal vector from the vision system and the camera attitude from the AHRS. The normal vector is initially represented in the camera coordinate system and then converted to the inertial frame with the AHRS orientation information.
 The plane model coefficients are acquired from the stereo images through the following steps:
@@ -29,13 +42,16 @@ The plane model coefficients are acquired from the stereo images through the fol
   - Point cloud;
   - Box cropping: Removes points outside of a volume of interest. The box disregard the user foot and points far away from the foothold.
   - Downsampling: The point cloud surfaces are downsampled such that neighbor points are spaced by 3 cm.
-  - Plane model coefficients: The model is composed by a normal vector and vertical axis intersect.
-  - Low-pass filter: The plane coefficients are filtered to remove spurious noise from the visual system.
+  - Surface normals: Use the "K neirest neighbors" points to calculate the surface normal at each point. (Equivalent to function derivative or Jacobian in the point cloud perspective, to improve model fitting)
+  - Plane model coefficients: The model is composed by a normal vector and vertical axis intersect using the RANSAC fitting;
+  - Low-pass filter: The plane coefficients are filtered to remove spurious noise from the visual system. A 3rd order 
 
 The ground incline is calculated first converting the ground vector to the person's heading frame, with Z pointing up and X forward, using the AHRS data. The cross product between the ground normal vector and the up vector defines an axis of rotation. The dot product between the same vectors result in the cosine of the angle displacement. The axis and angle rotation is converted into Y-X-Z Euler angle to recover the pitch (Y) and roll (X) inclinations of the ground.
 
+The system is ran on the Robotic Operation System (ROS), which uses the hardware interface, image processing and Point Cloud Library (PCL) bindings. The quaternion acquisition occurs at 50 Hz, and the image acquisition at 30 Hz. All the calculations are performed at 30 Hz on a mid-range laptop, limited by the image acquisition time.
+
 # Experimental Procedure
-Two tests were performed to verify the performance of the system: a planted foot test and a walking on a flat surface. 
+The system performance was verified with two experiments: a planted foot test and a walking on a flat surface. 
 
 In the first experiment, the foot was fixed float on the ground and the instrumented shin was rocked slowly back (-25 deg) and forth (30 deg), left (-20 deg) and right (20 deg), thus applying DP and IE angle on the ankle. The objective of this test was to test the accuracy of the system in optimal conditions. The closer the roll and pitch angles are from a flat line, the more accurate is the measurement. Except from situations where the ground is completed occluded (around 19 sec), all measurements were away from the mean by at most 3 deg, as shown in the Figure.
 
