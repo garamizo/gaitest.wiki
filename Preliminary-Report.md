@@ -65,17 +65,16 @@ The second test assess if the system can capture fast occurring motions. A subje
 
 Figure. Walking test time history
 
+Figure 5 represents the mean and standard deviation of the estimated ground plane inclinations across all 16 gait realizations, with the phase starting from heel-strike. Before the heel-strike (0.9 to 1 phase), the standard deviation of the pitch angle is 3.5 deg, which might be considered sufficiently small for the robotic application.
+
 ![](report/img/segmented.png)
+Figure 5. Mean and standard deviation of the estimated roll and pitch ground angles vs gait phase. Phase starts at heel-strike.
 
-Figure. Mean and standard deviation of the estimated roll and pitch ground angles vs gait phase
+Since the test was realized walking over a flat surface, both calculated pitch and roll should be a flat line. That is an indicator of the following causes of error:
+  1. AHRS requires calibration or the time constant of its built-in filter is slower than the measured motion;
+  2. Vision system estimator has a correlated error to the ground angle of view or to the camera speed;
 
-That is an indicator of the following causes of error:
-  1. AHRS requires calibration or can't keep up with the body rates;
-  2. Vision system estimator has a correlated error to the angle of view of speed;
-  
-Before the heel-strike (0.9 to 1 phase), the standard deviation of the pitch angle is 3.5 deg, which might be considered sufficiently small for the robotic application. 
-
-Also, the high variance on push-off phase (0.6 - 0.8) doesn't affect the system performance because at this point the ground inclination is already known.
+At any case, the smaller standard error means the system is repeatable, so a compensation factor can be multiplied to the estimated inclination angles at the pre-heel-strike phase. 
 
 # Workplan
   - [x] Hardware interface and synchronization
