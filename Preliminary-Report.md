@@ -68,6 +68,7 @@ Figure. Walking test time history
 Figure 5 represents the mean and standard deviation of the estimated ground plane inclinations across all 16 gait realizations, with the phase starting from heel-strike. Before the heel-strike (0.9 to 1 phase), the standard deviation of the pitch angle is 3.5 deg, which might be considered sufficiently small for the robotic application.
 
 ![](report/img/segmented.png)
+
 Figure 5. Mean and standard deviation of the estimated roll and pitch ground angles vs gait phase. Phase starts at heel-strike.
 
 Since the test was realized walking over a flat surface, both calculated pitch and roll should be a flat line. That is an indicator of the following causes of error:
