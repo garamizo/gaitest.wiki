@@ -29,7 +29,7 @@ The AHRS is placed to the top of the stereo camera and both are attached to a sh
 ![](report/img/mockup.png)
 
 # Method
-`Stereo images -> Disparity/Depth image -> Point cloud -> Box cropped -> Downsampled -> Plane model coefficients -> LP filter`
+`Stereo images -> Disparity/Depth image -> Point cloud -> Box cropped -> Downsampled + surface normals -> Plane model coefficients -> LP filter`
 
 `AHRS attitude -> Yaw removal -> Camera to world rotation`
 
