@@ -48,7 +48,7 @@ The plane model coefficients are acquired from the stereo images through the fol
 
 The ground incline is calculated first converting the ground vector to the person's heading frame, with Z pointing up and X forward, using the AHRS data. The cross product between the ground normal vector and the up vector defines an axis of rotation. The dot product between the same vectors result in the cosine of the angle displacement. The axis and angle rotation is converted into Y-X-Z Euler angle to recover the pitch (Y) and roll (X) inclinations of the ground.
 
-The system is ran on the Robotic Operation System (ROS), which uses the hardware interface, image processing and Point Cloud Library (PCL) bindings. The quaternion acquisition occurs at 50 Hz, and the image acquisition at 30 Hz. All the calculations are performed at 30 Hz on a mid-range laptop, limited by the image acquisition time.
+The system is ran on the Robotic Operation System (ROS), which uses the hardware interface, image processing and Point Cloud Library (PCL) bindings package. The quaternion acquisition occurs at 50 Hz, and the image acquisition at 30 Hz. All the calculations are performed at 30 Hz on a mid-range laptop, limited by the image acquisition time.
 
 # Experimental Procedure
 The system performance was verified with two experiments: a planted foot test and a walking on a flat surface. 
