@@ -16,4 +16,4 @@ catkin_make
   1. Calibrate and define trackables (mind the assigned names)
   2. Open Network configurations
   3. Enable checkbox *Broadcast Frame Data* on the *VRPN Streaming Engine* pane.
-  4. Run `roslaunch vrpn_client_ros sample.launch server:="141.219.251.82"
+  4. Run `roslaunch vrpn_client_ros sample.launch server:="141.219.251.82"`
